@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteXRay Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">SiteXRay</div>
+        <div class="brand-sub">GEO · SEO · Tech X-Ray</div>
+      </div>
+    </div>
+    <span id="tierBadge" class="tier-badge">FREE</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tabFreeBtn" class="tab active" type="button" role="tab" aria-selected="true">Inspect</button>
+    <button id="tabProBtn" class="tab" type="button" role="tab" aria-selected="false">Pro Fix Pack</button>
+  </nav>
+
+  <main id="panelFree" class="panel">
+    <div class="scan-bar">
+      <button id="scanBtn" class="btn-primary" type="button">Scan Current Tab</button>
+      <span id="scanStatus" class="status-text">Ready</span>
+    </div>
+
+    <section id="emptyState" class="card muted-box">
+      Click <strong>Scan Current Tab</strong> to inspect AI crawler access
+      (<code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>),
+      <code>llms.txt</code>, <code>JSON-LD</code>, SEO metadata, and 25+ tech
+      frameworks/pixels locally.
+    </section>
+
+    <section id="resultsSection" class="hidden">
+      <div class="card score-grid">
+        <div class="score-cell">
+          <div class="score-label">Overall</div>
+          <div id="overallScore" class="score-value">--</div>
+        </div>
+        <div class="score-cell">
+          <div class="score-label">GEO / AI</div>
+          <div id="geoScore" class="score-value">--</div>
+        </div>
+        <div class="score-cell">
+          <div class="score-label">SEO Core</div>
+          <div id="seoScore" class="score-value">--</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">AI Crawler Access (robots.txt)</div>
+        <div id="botGrid" class="badge-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          Tech Stack &amp; Pixels <span id="techCount" class="count-pill">0</span>
+        </div>
+        <div id="techList" class="pill-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          Top Issues <span id="issueCount" class="count-pill">0</span>
+        </div>
+        <div id="issueList" class="issue-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="panelPro" class="panel hidden">
+    <section id="proLockedBox" class="card upgrade-box">
+      <div class="section-head">Unlock Fix Pack &amp; White-Label PDF</div>
+      <ul class="feat-list">
+        <li>Auto-generated <code>/llms.txt</code> &amp; AI-ready <code>robots.txt</code></li>
+        <li>Valid <code>JSON-LD</code> snippet + Markdown/CSV export</li>
+        <li>Agency White-Label HTML/Print-PDF Client Report ($19)</li>
+      </ul>
+      <div class="cta-row">
+        <a id="upgradeSoloLink" class="btn-primary link-btn" href="https://rodmankkk.gumroad.com/" target="_blank" rel="noopener noreferrer">Solo Pro — $9</a>
+        <a id="upgradeAgencyLink" class="btn-secondary link-btn" href="https://rodmankkk.gumroad.com/" target="_blank" rel="noopener noreferrer">Agency — $19</a>
+      </div>
+      <div class="key-row">
+        <input id="licenseInput" type="text" placeholder="Enter key (e.g. SXPRO-...)" autocomplete="off">
+        <button id="activateBtn" class="btn-secondary" type="button">Unlock</button>
+      </div>
+      <div id="licenseMsg" class="status-text"></div>
+    </section>
+
+    <section id="proUnlockedBox" class="hidden">
+      <div class="card">
+        <div class="section-head">Active License: <span id="activeTierLabel">SOLO</span></div>
+        <div class="field-row">
+          <input id="agencyNameInput" type="text" placeholder="Agency name (white-label)">
+          <input id="clientNameInput" type="text" placeholder="Client name">
+        </div>
+        <div class="export-grid">
+          <button id="copyLlmsBtn" class="btn-secondary" type="button">Copy llms.txt</button>
+          <button id="copyJsonLdBtn" class="btn-secondary" type="button">Copy JSON-LD</button>
+          <button id="dlReportBtn" class="btn-primary" type="button">Download HTML/PDF Report</button>
+          <button id="dlCsvBtn" class="btn-secondary" type="button">Export CSV</button>
+        </div>
+        <div id="proActionMsg" class="status-text"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">Generated /llms.txt Preview</div>
+        <pre id="llmsPreview" class="code-box">Run a scan on the Inspect tab first.</pre>
+      </div>
+
+      <div class="card">
+        <div class="section-head">Optional BYOK Deep DNS / DMARC Check</div>
+        <div class="muted-mini">Uses your own RapidAPI key for server-side DNS/SPF/DMARC/SSL lookup. Never runs automatically.</div>
+        <div class="key-row">
+          <input id="rapidApiKeyInput" type="password" placeholder="Your RapidAPI Key (optional)" autocomplete="off">
+          <button id="byokBtn" class="btn-secondary" type="button">Check</button>
+        </div>
+        <pre id="byokResult" class="code-box hidden"></pre>
+      </div>
+
+      <button id="clearLicenseBtn" class="btn-link" type="button">Deactivate license on this device</button>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    Diagnostic utility only — not legal advice, SEO ranking guarantee, or financial advice. Verify changes in staging before deployment.
+  </footer>
+
+  <script src="analyzer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

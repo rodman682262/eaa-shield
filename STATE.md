@@ -1,17 +1,28 @@
 # 系統狀態（STATE.md）
 
-- **Active Experiment**: `EXP-001 (EAA-Shield: EU Accessibility Act EN 301 549 Scanner & White-Label Agency Pro Kit)`
-- **Current Stage**: `LIVE IN PRODUCTION (GitHub Pages + Gumroad Checkout Active -> 72h Traffic & Conversion Loop)`
-- **Active Free-Tier URLs / Accounts**:
-  - Live Landing & Browser Scanner: `https://rodman682262.github.io/eaa-shield/`
-  - Public GitHub Repo & Release: `https://github.com/rodman682262/eaa-shield` (`v1.0.0`)
-  - Live Gumroad Product: `https://rodmankkk.gumroad.com/l/hzropv`
-  - Pro Kit Release Archive (local only, gitignored): `dist/eaa-shield-pro-kit-v1.0.0.zip` (21,568 bytes)
-  - Checkout Links (`.env`): `CHECKOUT_URL_PRO=ACTIVE`, `CHECKOUT_URL_AGENCY=ACTIVE`
+- **Active Experiment**: `EXP-002 (SiteXRay: AI-Search GEO, SEO & Tech Stack Inspector MV3 Extension + $9/$19 Pro Kit)`
+- **Previous Experiment**: `EXP-001 (EAA-Shield)` — **`KILLED`** at `2026-12-19T19:30:00+08:00` (`0 views / 49 clones / 0 stars / $0.00 sales`).
+- **Current Stage**: `MVP BUILDING LOCALLY -> READY FOR $0 MARKETPLACE UPLOAD (Firefox AMO / Edge Add-ons + Gumroad $9/$19)`
+- **Direction & Distribution Locked**:
+  - **Primary**: Option 2 — Freemium MV3 Extension on `$0.00` official marketplaces (Firefox AMO + Microsoft Edge Add-ons), interactive Before/After web demo (`docs/sitexray-demo.html`), and optional compliant burner social assets (`scratch/burner_launch_kit_EXP-002.md`).
+  - **Monetization**: Existing verified Gumroad account (`https://rodmankkk.gumroad.com/`, `$0.00` setup, zero new KYC) — Free Extension `$0` / Solo Pro `$9` / Agency White-Label `$19`.
+  - **Excluded**: Option 4 (daily digest content), paid TradingView scripts, paid domains/hosting/APIs.
+- **22 Existing API Endpoints Triage**:
+  - **KEPT (2, strictly `$0.00` fixed / zero self-burn)**:
+    1. RapidAPI `website-seo-geo-tech-stack-domain-b2b-data` (`/v1/seo-geo-audit`, BYOK opt-in deep DNS/SPF/DMARC/SSL)
+    2. Apify `tsfm/website-seo-geo-tech-auditor` (`WB17dIfM6MJP2LzXJ`, passive cloud PPE for Agency bulk runs)
+  - **FROZEN (20)**: Remaining 12 Apify Actors + 8 RapidAPI Listings (`0` edits, `0` test calls, `0` keep-warm pings, `0` promo time).
+- **Planned / Built Local Artifacts**:
+  - `extension/` (MV3 zero-dependency source: `analyzer.js`, `popup.html`, `popup.css`, `popup.js`, `manifest.firefox.json`, `manifest.chromium.json`, `icons/`)
+  - `dist/sitexray-geo-firefox-mv3-v1.0.0.zip` (Firefox AMO `$0` package)
+  - `dist/sitexray-geo-edge-chromium-mv3-v1.0.0.zip` (Edge Add-ons `$0` / Chrome unpacked package)
+  - `dist/sitexray-pro-kit-v1.0.0.zip` (Gumroad `$9/$19` customer deliverable)
+  - `docs/sitexray-demo.html` (Before/After proof + interactive playground)
+  - `src/sitexray_cli.py` + `src/build_sitexray.py`
 - **OODA Health & Budget Gate**:
   - Cumulative Cost: `$0.00` | Cumulative Net Profit: `$0.00`
-  - 72-Hour Kill Deadline: `2026-12-19T11:00:00+08:00`
-  - OS Auto-Schedule: Windows Task `EAA-Shield-AutonomyLoop` (every 4h)
+  - 72-Hour Kill Deadline: `2026-12-22T19:30:00+08:00`
+  - Pass Gate: `>= 50` marketplace views/installs or demo scans AND `>= 1` paid Pro sale (`>= $9.00`)
 - **Exact Next Action**:
-  1. 透過瀏覽器實測 `https://rodman682262.github.io/eaa-shield/` 買貨掣跳轉至 Gumroad 結帳頁。
-  2. 進行 72 小時自然流量獲取（Google Search Console 提交 Sitemap、GitHub Marketplace 發佈 `action.yml`）並由 `EAA-Shield-AutonomyLoop` 自動監控轉換。
+  1. Complete local build & unit test verification of `SiteXRay` MVP.
+  2. Rodman executes `$0.00` One-Way Door uploads in `HUMAN_INBOX.md` (`INBOX-004` Firefox AMO / Edge, `INBOX-005` Gumroad `$9/$19` listing, optional `INBOX-006` demo push / burner account).

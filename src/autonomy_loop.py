@@ -20,7 +20,7 @@ STATUS_PATH = ROOT_DIR / "scratch" / "loop_status.json"
 DEFAULT_REPO_URL = "https://github.com/"
 DEFAULT_GH_REPO = "rodman682262/eaa-shield"
 HARD_MAX_ITERATIONS = 10
-POSTMORTEM_PATH = ROOT_DIR / "scratch" / "postmortem_EXP-001.md"
+POSTMORTEM_PATH = ROOT_DIR / "scratch" / "postmortem_EXP-002.md"
 
 
 def _parse_money(text: str, label: str) -> float:
@@ -168,11 +168,11 @@ def _write_postmortem_if_due(
         return
     POSTMORTEM_PATH.parent.mkdir(parents=True, exist_ok=True)
     body = (
-        "# EXP-001 72-Hour Post-Mortem (Auto-Triggered)\n\n"
+        "# EXP-002 72-Hour Post-Mortem (Auto-Triggered)\n\n"
         f"- **Triggered At**: `{now.isoformat()}`\n"
         f"- **Actual Metrics**: Views: `{traffic['views']}` (`{traffic['unique_views']}` unique) | "
         f"Clones: `{traffic['clones']}` | Stars: `{traffic['stars']}` | Gross Sales: `${gross_rev_usd:.2f}`\n"
-        "- **Next Action (EXP-002 Pivot Ready)**: See `EXPERIMENTS.md` Section 3 (`EXP-002`: EU AI Act / GDPR Consent-Mode v2 Pre-Audit & Agency Kit).\n"
+        "- **Next Action (Option 1 Pivot Ready)**: Evaluate 1 data-backed fix or pivot to Option 1 (Trading Risk & Position Sizing Utility Kit, $19).\n"
     )
     POSTMORTEM_PATH.write_text(body, encoding="utf-8")
 
@@ -200,10 +200,12 @@ def run_cycle(sync_checkout: bool = False) -> dict[str, object]:
         if delta_hours <= 0 and gross_rev_usd <= 0.0:
             kill_or_postmortem_due = True
 
-    index_exists = (ROOT_DIR / "docs" / "index.html").is_file()
-    zip_path = ROOT_DIR / "dist" / "eaa-shield-pro-kit-v1.0.0.zip"
-    zip_exists = zip_path.is_file() and zip_path.stat().st_size > 0
-    artifacts_ready = index_exists and zip_exists
+    demo_exists = (ROOT_DIR / "docs" / "sitexray-demo.html").is_file()
+    ff_zip_path = ROOT_DIR / "dist" / "sitexray-geo-firefox-mv3-v1.0.0.zip"
+    pro_zip_path = ROOT_DIR / "dist" / "sitexray-pro-kit-v1.0.0.zip"
+    ff_zip_exists = ff_zip_path.is_file() and ff_zip_path.stat().st_size > 0
+    pro_zip_exists = pro_zip_path.is_file() and pro_zip_path.stat().st_size > 0
+    artifacts_ready = demo_exists and ff_zip_exists and pro_zip_exists
 
     env_values = _parse_env(ENV_PATH)
     sync_info: dict[str, object] = {"synced": False}
@@ -227,7 +229,7 @@ def run_cycle(sync_checkout: bool = False) -> dict[str, object]:
 
     status = {
         "checked_at": now.isoformat(),
-        "active_experiment": "EXP-001",
+        "active_experiment": "EXP-002",
         "ledger_cost_usd": cost_usd,
         "ledger_gross_revenue_usd": gross_rev_usd,
         "ledger_net_profit_usd": net_profit_usd,
@@ -236,8 +238,9 @@ def run_cycle(sync_checkout: bool = False) -> dict[str, object]:
         "hours_remaining": hours_remaining,
         "kill_or_postmortem_due": kill_or_postmortem_due,
         "artifacts": {
-            "docs_index_exists": index_exists,
-            "release_zip_exists": zip_exists,
+            "sitexray_demo_exists": demo_exists,
+            "sitexray_firefox_zip_exists": ff_zip_exists,
+            "sitexray_pro_zip_exists": pro_zip_exists,
         },
         "artifacts_ready": artifacts_ready,
         "traffic": traffic,

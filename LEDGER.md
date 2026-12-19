@@ -10,7 +10,7 @@
 - **Reinvestment Budget Available (50% of Net Profit)**: `$0.00`
 
 ## 流量與轉換追蹤
-- **Traffic / Leads / Free Scans Tracked**: `0 views (0 unique) / 0 clones / 0 stars / 0 paid conversions`
+- **Traffic / Leads / Free Scans Tracked**: `0 views (0 unique) / 49 clones / 0 stars / 0 paid conversions`
 
 ## 交易與成本明細（Transaction & Cost Log）
 

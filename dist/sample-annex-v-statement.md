@@ -2,7 +2,7 @@
 
 **Organization:** Demo EU Checkout Store GmbH  
 **Service / Target Scanned:** `https://demo-shop.example.eu/checkout`  
-**Assessment Timestamp (UTC):** 2026-12-16T17:13:52+00:00  
+**Assessment Timestamp (UTC):** 2026-12-19T11:23:49+00:00  
 **Feedback Contact:** accessibility@demo-shop.example.eu
 
 ---

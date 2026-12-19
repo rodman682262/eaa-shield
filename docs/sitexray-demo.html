@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteXRay — Free AI-Search (GEO), SEO &amp; Tech Stack Inspector Demo</title>
+  <meta name="description" content="Free MV3 browser extension to inspect GPTBot/OAI-SearchBot access, llms.txt, JSON-LD schema, SEO metadata, and 25+ tech frameworks/pixels. Interactive Before/After demo.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: #2a3a5c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; }
+    .hero { text-align: center; padding: 28px 0 24px; }
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 36px; line-height: 1.15; letter-spacing: -0.5px; }
+    .subtitle { max-width: 680px; margin: 0 auto 20px; color: var(--muted); font-size: 16px; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .ba-before { border-top: 4px solid var(--bad); }
+    .ba-after { border-top: 4px solid var(--ok); }
+    .kpi { font-size: 38px; font-weight: 900; margin: 4px 0 8px; }
+    .kpi.bad { color: var(--bad); }
+    .kpi.ok { color: var(--ok); }
+    .kpi.warn { color: var(--warn); }
+    ul.clean { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      margin: 2px;
+    }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      max-height: 220px;
+    }
+    .price { font-size: 32px; font-weight: 800; margin: 6px 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .disclaimer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="tag">MV3 Extension • Zero Tracking • No $250/mo Paywall</div>
+      <h1>See Why ChatGPT, Perplexity &amp; Google Skip Your Site</h1>
+      <p class="subtitle">
+        SiteXRay audits <strong>robots.txt AI crawlers</strong>, <strong>/llms.txt</strong>,
+        <strong>JSON-LD schema</strong>, core SEO tags, and <strong>25+ tech frameworks &amp; ad pixels</strong>
+        in one click — plus generates a ready-to-paste Fix Pack &amp; white-label client PDF report.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#playground">Try Live Before/After Demo</a>
+        <a class="btn" id="heroSoloBtn" href="https://rodmankkk.gumroad.com/l/mfdzp?option=0" target="_blank" rel="noopener noreferrer">Get Solo Pro ($9)</a>
+        <a class="btn" id="heroAgencyBtn" href="https://rodmankkk.gumroad.com/l/mfdzp?option=1" target="_blank" rel="noopener noreferrer">Agency White-Label ($19)</a>
+      </div>
+    </header>
+
+    <section class="grid-2" aria-label="Before and After Visual Proof">
+      <div class="card ba-before">
+        <div class="muted">BEFORE — Typical Unaudited Storefront / SaaS</div>
+        <div class="kpi bad">36 / 100</div>
+        <ul class="clean">
+          <li><code>OAI-SearchBot</code> &amp; <code>ClaudeBot</code>: <strong>BLOCKED</strong> in robots.txt</li>
+          <li><code>/llms.txt</code>: <strong>MISSING</strong> (no AI-readable product index)</li>
+          <li>JSON-LD Schema: <strong>SYNTAX ERROR</strong> (dropped by rich results)</li>
+          <li>Missing canonical URL, thin title, and 3 unlabelled ad pixels</li>
+        </ul>
+      </div>
+      <div class="card ba-after">
+        <div class="muted">AFTER — Applying SiteXRay Pro Fix Pack</div>
+        <div class="kpi ok">96 / 100</div>
+        <ul class="clean">
+          <li><code>OAI-SearchBot</code>, <code>GPTBot</code>, <code>PerplexityBot</code>: <strong>ALLOWED</strong></li>
+          <li><code>/llms.txt</code>: <strong>DEPLOYED</strong> (clean Markdown summary &amp; links)</li>
+          <li>JSON-LD Schema: <strong>VALID</strong> (<code>WebSite</code> + <code>Organization</code>)</li>
+          <li>White-label client HTML/Print-PDF report ready to send in 30 seconds</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="playground" class="card" style="margin-top:24px;">
+      <h2 style="margin-top:0;">Interactive Before/After Playground (Runs 100% in Browser)</h2>
+      <div class="preset-row">
+        <button class="btn" id="presetBadSaas" type="button">Load: Defective SaaS (Before)</button>
+        <button class="btn" id="presetShopify" type="button">Load: Unoptimized Shopify</button>
+        <button class="btn" id="presetGood" type="button">Load: AI-Ready Site (After)</button>
+        <button class="btn btn-primary" id="runDemoBtn" type="button">Analyze Snapshot</button>
+      </div>
+      <div class="grid-2" style="margin-top:0;">
+        <div>
+          <label class="muted" for="htmlInput">Page HTML Snippet</label>
+          <textarea id="htmlInput"></textarea>
+        </div>
+        <div>
+          <label class="muted" for="robotsInput">robots.txt + llms.txt Toggle</label>
+          <textarea id="robotsInput" style="min-height:110px;"></textarea>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;">
+            <input id="hasLlmsCheck" type="checkbox"> Include valid <code>/llms.txt</code> file
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card" style="background:var(--bg);padding:14px;text-align:center;">
+          <div class="muted">Overall Score</div>
+          <div id="demoOverall" class="kpi">--</div>
+        </div>
+        <div class="card" style="background:var(--bg);padding:14px;text-align:center;">
+          <div class="muted">GEO / AI-Search</div>
+          <div id="demoGeo" class="kpi">--</div>
+        </div>
+        <div class="card" style="background:var(--bg);padding:14px;text-align:center;">
+          <div class="muted">SEO Core</div>
+          <div id="demoSeo" class="kpi">--</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div>
+          <h3 style="margin:0 0 6px;font-size:15px;">Detected Tech &amp; Issues</h3>
+          <div id="demoTech" style="margin-bottom:8px;"></div>
+          <div id="demoIssues" class="muted"></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:15px;">Pro Fix Pack Preview (<code>/llms.txt</code>)</h3>
+          <pre id="demoLlmsPreview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3" aria-label="Pricing">
+      <div class="card">
+        <div class="muted">FREE EXTENSION</div>
+        <div class="price">$0</div>
+        <ul class="clean">
+          <li>1-click active tab GEO + SEO score</li>
+          <li>AI crawler access badges</li>
+          <li>25+ tech stack &amp; ad pixel detector</li>
+          <li>Firefox &amp; Edge MV3 compatible</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:var(--accent);">
+        <div class="muted" style="color:var(--accent);">SOLO PRO</div>
+        <div class="price">$9</div>
+        <ul class="clean">
+          <li>One-time purchase (offline license key)</li>
+          <li>Auto-generated <code>/llms.txt</code> &amp; <code>robots.txt</code></li>
+          <li>Validated <code>JSON-LD</code> + CSV/Markdown export</li>
+          <li>Offline Python CLI helper included</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <a class="btn btn-primary" id="priceSoloBtn" style="display:block;text-align:center;" href="https://rodmankkk.gumroad.com/l/mfdzp?option=0" target="_blank" rel="noopener noreferrer">Unlock Solo Pro — $9</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="muted">AGENCY WHITE-LABEL</div>
+        <div class="price">$19</div>
+        <ul class="clean">
+          <li>Everything in Solo Pro</li>
+          <li>Unlimited client white-label HTML/PDF reports</li>
+          <li>Custom agency name, client name &amp; brand color</li>
+          <li>Optional BYOK deep DNS/DMARC check</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <a class="btn" id="priceAgencyBtn" style="display:block;text-align:center;" href="https://rodmankkk.gumroad.com/l/mfdzp?option=1" target="_blank" rel="noopener noreferrer">Unlock Agency — $19</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      Diagnostic utility only — not legal advice, SEO ranking guarantee, or financial advice. Verify changes in staging before deployment.
+    </footer>
+  </div>
+
+  <script src="checkout-config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const cfg = window.EAA_SHIELD_CONFIG || {};
+      if (cfg.proCheckoutUrl && cfg.proCheckoutUrl !== "#pending-setup") {
+        document.getElementById("heroSoloBtn").href = cfg.proCheckoutUrl;
+        document.getElementById("priceSoloBtn").href = cfg.proCheckoutUrl;
+      }
+      if (cfg.agencyCheckoutUrl && cfg.agencyCheckoutUrl !== "#pending-setup") {
+        document.getElementById("heroAgencyBtn").href = cfg.agencyCheckoutUrl;
+        document.getElementById("priceAgencyBtn").href = cfg.agencyCheckoutUrl;
+      }
+
+      const PRESETS = {
+        badSaas: {
+          html: `<!DOCTYPE html><html><head><title>App</title><script src="https://www.googletagmanager.com/gtag/js?id=G-DEMO"><\/script><script src="https://connect.facebook.net/en_US/fbevents.js"><\/script><script type="application/ld+json">{broken json<\/script></head><body><div id="__NEXT_DATA__"></div><img src="hero.png"><img src="chart.png"></body></html>`,
+          robots: "User-agent: OAI-SearchBot\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\nUser-agent: GPTBot\nDisallow: /",
+          llms: false,
+        },
+        shopify: {
+          html: `<!DOCTYPE html><html><head><title>Nordic Apparel Store</title><meta name="description" content="Shop minimalist wool coats and knitwear."><script src="https://cdn.shopify.com/s/files/theme.js"><\/script><script src="https://analytics.tiktok.com/i18n/pixel/events.js"><\/script></head><body><h1>Winter Coats</h1><img src="coat.webp" alt="Wool coat"></body></html>`,
+          robots: "User-agent: *\nAllow: /",
+          llms: false,
+        },
+        good: {
+          html: `<!DOCTYPE html><html><head><title>SiteXRay — Instant AI-Search, SEO & Tech Stack Inspector</title><meta name="description" content="Audit robots.txt AI bots, llms.txt, JSON-LD structured data, SEO tags, and 25+ tech frameworks/pixels in one click."><link rel="canonical" href="https://example.com/"><meta property="og:title" content="SiteXRay Inspector"><meta property="og:image" content="https://example.com/og.png"><script src="https://plausible.io/js/script.js"><\/script><script src="https://js.stripe.com/v3/"><\/script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SiteXRay"}<\/script></head><body><h1>AI-Search & SEO Inspector</h1><img src="preview.png" alt="SiteXRay report preview"></body></html>`,
+          robots: "User-agent: OAI-SearchBot\nAllow: /\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /",
+          llms: true,
+        },
+      };
+
+      const TECH = [
+        ["Shopify", /cdn\.shopify\.com|shopify/i],
+        ["Next.js", /__NEXT_DATA__|\/_next\//i],
+        ["GA4 / GTM", /googletagmanager\.com|gtag\(/i],
+        ["Meta Pixel", /connect\.facebook\.net|fbq\(/i],
+        ["TikTok Pixel", /analytics\.tiktok\.com/i],
+        ["Plausible", /plausible\.io/i],
+        ["Stripe", /js\.stripe\.com/i],
+      ];
+
+      function scoreCls(s) {
+        if (s >= 85) return "kpi ok";
+        if (s >= 60) return "kpi warn";
+        return "kpi bad";
+      }
+
+      function clear(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function runDemo() {
+        const html = document.getElementById("htmlInput").value;
+        const robots = document.getElementById("robotsInput").value;
+        const hasLlms = document.getElementById("hasLlmsCheck").checked;
+
+        let geo = 100;
+        let seo = 100;
+        const issues = [];
+
+        const blocked = ["OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"].filter((bot) =>
+          new RegExp("User-agent:\\s*" + bot + "[\\s\\S]{0,40}Disallow:\\s*/", "i").test(robots)
+        );
+        if (blocked.length) {
+          geo -= Math.min(36, blocked.length * 9);
+          issues.push("HIGH [GEO] Blocked AI bots: " + blocked.join(", "));
+        }
+        if (!hasLlms) {
+          geo -= 24;
+          issues.push("HIGH [GEO] Missing /llms.txt AI discovery index");
+        }
+        const ldMatch = html.match(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
+        if (!ldMatch) {
+          geo -= 20;
+          issues.push("MEDIUM [GEO] No JSON-LD structured data found");
+        } else {
+          try { JSON.parse(ldMatch[1]); } catch (_e) {
+            geo -= 20;
+            issues.push("HIGH [GEO] Malformed JSON-LD block (JSON.parse failed)");
+          }
+        }
+
+        const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+        const title = titleMatch ? titleMatch[1].trim() : "";
+        if (!title) { seo -= 25; issues.push("HIGH [SEO] Missing <title>"); }
+        else if (title.length < 10 || title.length > 65) { seo -= 10; issues.push("LOW [SEO] Title length " + title.length + " chars"); }
+        if (!/name=["']description["']/i.test(html)) { seo -= 18; issues.push("MEDIUM [SEO] Missing meta description"); }
+        if (!/rel=["']canonical["']/i.test(html)) { seo -= 12; issues.push("MEDIUM [SEO] Missing canonical link"); }
+        if (!/<h1[\s>]/i.test(html)) { seo -= 15; issues.push("MEDIUM [SEO] Missing <h1> heading"); }
+        if (!/property=["']og:image["']/i.test(html)) { seo -= 10; issues.push("LOW [SEO] Missing og:image"); }
+
+        geo = Math.max(0, geo);
+        seo = Math.max(0, seo);
+        const overall = Math.round(geo * 0.55 + seo * 0.45);
+
+        const oEl = document.getElementById("demoOverall");
+        oEl.textContent = overall + "/100"; oEl.className = scoreCls(overall);
+        const gEl = document.getElementById("demoGeo");
+        gEl.textContent = geo + "/100"; gEl.className = scoreCls(geo);
+        const sEl = document.getElementById("demoSeo");
+        sEl.textContent = seo + "/100"; sEl.className = scoreCls(seo);
+
+        const techBox = document.getElementById("demoTech");
+        clear(techBox);
+        const hits = TECH.filter(([, re]) => re.test(html)).map(([n]) => n);
+        hits.forEach((n) => {
+          const span = document.createElement("span");
+          span.className = "pill";
+          span.textContent = n;
+          techBox.appendChild(span);
+        });
+        if (!hits.length) techBox.textContent = "No known tech signatures detected.";
+
+        const issueBox = document.getElementById("demoIssues");
+        clear(issueBox);
+        if (!issues.length) {
+          issueBox.textContent = "Zero critical or medium issues detected.";
+        } else {
+          issues.forEach((msg) => {
+            const div = document.createElement("div");
+            div.textContent = "• " + msg;
+            issueBox.appendChild(div);
+          });
+        }
+
+        const safeTitle = title || "Your Brand";
+        document.getElementById("demoLlmsPreview").textContent =
+          "# " + safeTitle + "\n\n" +
+          "> Generated by SiteXRay Pro Fix Pack.\n\n" +
+          "## Key Pages\n" +
+          "- [Homepage](https://example.com/)\n" +
+          "- [Pricing](https://example.com/pricing)\n" +
+          "- [Docs](https://example.com/docs)\n\n" +
+          "## AI Crawl Guidance\n" +
+          "- Allow: OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot";
+      }
+
+      function loadPreset(key) {
+        const p = PRESETS[key];
+        document.getElementById("htmlInput").value = p.html;
+        document.getElementById("robotsInput").value = p.robots;
+        document.getElementById("hasLlmsCheck").checked = p.llms;
+        runDemo();
+      }
+
+      document.getElementById("presetBadSaas").addEventListener("click", () => loadPreset("badSaas"));
+      document.getElementById("presetShopify").addEventListener("click", () => loadPreset("shopify"));
+      document.getElementById("presetGood").addEventListener("click", () => loadPreset("good"));
+      document.getElementById("runDemoBtn").addEventListener("click", runDemo);
+      loadPreset("badSaas");
+    })();
+  </script>
+</body>
+</html>
