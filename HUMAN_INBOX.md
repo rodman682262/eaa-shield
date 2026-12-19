@@ -6,11 +6,11 @@
 
 ## EXP-002 待辦單向門（Active）
 
-### INBOX-004：上架 `$0.00` 官方擴充商店（Firefox AMO 優先；Edge 已暫緩）
-- **Firefox Add-ons Developer Hub**（`$0.00`、免綁卡、內建搜尋流量）：
-  1. 登入 `https://addons.mozilla.org/developers/`（可用現有或新建 Mozilla 帳戶）。
-  2. 上載 [sitexray-geo-firefox-mv3-v1.0.0.zip](file:///d:/test%20for%20money%20auto/dist/sitexray-geo-firefox-mv3-v1.0.0.zip)。
-  3. 分類建議：`Search Tools` / `Developer Tools`；關鍵字：`SEO audit`, `tech stack detector`, `JSON-LD`, `llms.txt`, `AI search`。
+### INBOX-004：上架 `$0.00` 官方擴充商店（Firefox AMO 已送審 ✅；Edge 已暫緩）
+- **Firefox Add-ons Developer Hub**（**DONE ✅ — 等待審查**）：
+  - 狀態：**`等待審查` (Awaiting Review)**，版本 `1.0.0`，UUID `sitexray-geo@tsfm.tools`。
+  - 公開上架連結（獲批後生效）：`https://addons.mozilla.org/zh-TW/firefox/addon/sitexray-geo-seo-inspector/`
+  - 管理頁：`https://addons.mozilla.org/zh-TW/developers/addon/sitexray-geo-seo-inspector/edit`（可選：日後補上 Icon／截圖／`search` 標籤）。
 - **Microsoft Edge Add-ons**：**BLOCKED / DEFERRED** — Partner Center 顯示 `restrictedaccess?reason=General`（帳號未開通 Edge 開發者權限），暫時凍結不再重試。
 
 ### INBOX-005：Gumroad `mfdzp` 已發佈（DONE ✅）

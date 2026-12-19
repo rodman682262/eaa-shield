@@ -2,9 +2,12 @@
 
 - **Active Experiment**: `EXP-002 (SiteXRay: AI-Search GEO, SEO & Tech Stack Inspector MV3 Extension + $9/$19 Pro Kit)`
 - **Previous Experiment**: `EXP-001 (EAA-Shield)` — **`KILLED`** at `2026-12-19T19:30:00+08:00` (`0 views / 49 clones / 0 stars / $0.00 sales`).
-- **Current Stage**: `GUMROAD LIVE ($9/$19 mfdzp) -> FIREFOX AMO SUBMISSION IN PROGRESS (Edge Partner Center BLOCKED/DEFERRED)`
+- **Current Stage**: `GUMROAD LIVE ($9/$19 mfdzp) + FIREFOX AMO AWAITING REVIEW (v1.0.0) — 72H CONVERSION WINDOW ACTIVE`
+- **Workspace Boundary (Consolidated Single Source of Truth)**:
+  - `D:\test for money auto` = **唯一 `$0.00` 自主創業主工作區**（`EXP-002` SiteXRay Active、`EXP-001` EAA-Shield Killed、`EAA-Shield-AutonomyLoop` 排程指向此處；`0` 條路徑指向舊資料夾）。
+  - `D:\test for money` = **獨立量化交易總部（禁止刪除！）** — 仍運行 4 個 Windows 排程（含真錢 `HLQuant-Daemon24h`、`IBKR_Quant_Paper_Bot`、`OfficeDashboard-Daemon24h`、`OptionsLab-SimTrial`）及 `PORTFOLIO_LEDGER.md` / SQLite 實盤帳本；已將可重用嘅非交易 GEO/SEO/MCP 範本複製至 `scratch/imported_from_hq/`。
 - **Direction & Distribution Locked**:
-  - **Primary**: Option 2 — Freemium MV3 Extension on `$0.00` official marketplace (**Firefox AMO** active; **Microsoft Edge Add-ons** `BLOCKED/DEFERRED` due to Partner Center `restrictedaccess?reason=General`), interactive Before/After web demo (`docs/sitexray-demo.html`), and optional compliant burner social assets (`scratch/burner_launch_kit_EXP-002.md`).
+  - **Primary**: Option 2 — Freemium MV3 Extension on `$0.00` official marketplace (**Firefox AMO**: **SUBMITTED / 等待審查** `https://addons.mozilla.org/zh-TW/firefox/addon/sitexray-geo-seo-inspector/`; **Microsoft Edge Add-ons**: `BLOCKED/DEFERRED` due to Partner Center `restrictedaccess?reason=General`), interactive Before/After web demo (`docs/sitexray-demo.html`), and optional compliant burner social assets (`scratch/burner_launch_kit_EXP-002.md`).
   - **Monetization**: Existing verified Gumroad account (`https://rodmankkk.gumroad.com/l/mfdzp`, `$0.00` setup, **PUBLISHED LIVE**) — Free Extension `$0` / Solo Pro `$9` (`?option=0`) / Agency White-Label `$19` (`?option=1`).
   - **Excluded**: Option 4 (daily digest content), paid TradingView scripts, paid domains/hosting/APIs.
 - **22 Existing API Endpoints Triage**:
