@@ -6,21 +6,18 @@
 
 ## EXP-002 待辦單向門（Active）
 
-### INBOX-004：上架 `$0.00` 官方擴充商店（Firefox AMO ＋ 選填 Edge Add-ons）
+### INBOX-004：上架 `$0.00` 官方擴充商店（Firefox AMO 優先；Edge 已暫緩）
 - **Firefox Add-ons Developer Hub**（`$0.00`、免綁卡、內建搜尋流量）：
   1. 登入 `https://addons.mozilla.org/developers/`（可用現有或新建 Mozilla 帳戶）。
   2. 上載 [sitexray-geo-firefox-mv3-v1.0.0.zip](file:///d:/test%20for%20money%20auto/dist/sitexray-geo-firefox-mv3-v1.0.0.zip)。
   3. 分類建議：`Search Tools` / `Developer Tools`；關鍵字：`SEO audit`, `tech stack detector`, `JSON-LD`, `llms.txt`, `AI search`。
-- **Microsoft Edge Add-ons**（`$0.00`、免綁卡，選填同步加大覆蓋）：
-  1. 登入 `https://partner.microsoft.com/dashboard/microsoftedge/`。
-  2. 上載 [sitexray-geo-edge-chromium-mv3-v1.0.0.zip](file:///d:/test%20for%20money%20auto/dist/sitexray-geo-edge-chromium-mv3-v1.0.0.zip)。
+- **Microsoft Edge Add-ons**：**BLOCKED / DEFERRED** — Partner Center 顯示 `restrictedaccess?reason=General`（帳號未開通 Edge 開發者權限），暫時凍結不再重試。
 
-### INBOX-005：發佈 Gumroad `mfdzp`（已完成草稿、檔案上載與 `.env` 同步）
-- 已透過瀏覽器自動化於現有已驗證帳戶 `https://rodmankkk.gumroad.com/` 建立產品 **`SiteXRay Pro & Agency White-Label Kit`**（`https://gumroad.com/products/mfdzp/edit/content`）：
+### INBOX-005：Gumroad `mfdzp` 已發佈（DONE ✅）
+- 已透過瀏覽器自動化於現有已驗證帳戶 `https://rodmankkk.gumroad.com/` 建立並由 Rodman 按下 **`Publish and continue`** 正式上架 **`SiteXRay Pro & Agency White-Label Kit`**：
   - 版本 1：**Solo Pro (`$9`)** — `https://rodmankkk.gumroad.com/l/mfdzp?option=0`（解鎖碼 `SXPRO-2026-SOLO`）
   - 版本 2：**Agency White-Label (`$19`)** — `https://rodmankkk.gumroad.com/l/mfdzp?option=1`（解鎖碼 `SXAGY-2026-WL`）
-  - 交付檔案：`sitexray-pro-kit-v1.0.0.zip` 已上載並儲存；`.env` 與 `docs/checkout-config.js` 已同步。
-- **僅餘人工操作**：（選填）上載 Cover/Thumbnail 後，按右上角 **`Publish and continue`** 正式上架。
+  - 交付檔案：`sitexray-pro-kit-v1.0.0.zip` 已上載；`.env` 與 `docs/checkout-config.js` 已同步並 push（`4fbe75f`）。
 
 ### INBOX-006（選填）：發佈互動 Demo 頁 ＋ 建立全新測試社群帳號
 - 如欲公開 `https://rodman682262.github.io/eaa-shield/sitexray-demo.html` 作為 Before/After 免費互動體驗頁，回覆「批准 push demo」即可。

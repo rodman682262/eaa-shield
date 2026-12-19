@@ -2,10 +2,10 @@
 
 - **Active Experiment**: `EXP-002 (SiteXRay: AI-Search GEO, SEO & Tech Stack Inspector MV3 Extension + $9/$19 Pro Kit)`
 - **Previous Experiment**: `EXP-001 (EAA-Shield)` — **`KILLED`** at `2026-12-19T19:30:00+08:00` (`0 views / 49 clones / 0 stars / $0.00 sales`).
-- **Current Stage**: `MVP BUILDING LOCALLY -> READY FOR $0 MARKETPLACE UPLOAD (Firefox AMO / Edge Add-ons + Gumroad $9/$19)`
+- **Current Stage**: `GUMROAD LIVE ($9/$19 mfdzp) -> FIREFOX AMO SUBMISSION IN PROGRESS (Edge Partner Center BLOCKED/DEFERRED)`
 - **Direction & Distribution Locked**:
-  - **Primary**: Option 2 — Freemium MV3 Extension on `$0.00` official marketplaces (Firefox AMO + Microsoft Edge Add-ons), interactive Before/After web demo (`docs/sitexray-demo.html`), and optional compliant burner social assets (`scratch/burner_launch_kit_EXP-002.md`).
-  - **Monetization**: Existing verified Gumroad account (`https://rodmankkk.gumroad.com/`, `$0.00` setup, zero new KYC) — Free Extension `$0` / Solo Pro `$9` / Agency White-Label `$19`.
+  - **Primary**: Option 2 — Freemium MV3 Extension on `$0.00` official marketplace (**Firefox AMO** active; **Microsoft Edge Add-ons** `BLOCKED/DEFERRED` due to Partner Center `restrictedaccess?reason=General`), interactive Before/After web demo (`docs/sitexray-demo.html`), and optional compliant burner social assets (`scratch/burner_launch_kit_EXP-002.md`).
+  - **Monetization**: Existing verified Gumroad account (`https://rodmankkk.gumroad.com/l/mfdzp`, `$0.00` setup, **PUBLISHED LIVE**) — Free Extension `$0` / Solo Pro `$9` (`?option=0`) / Agency White-Label `$19` (`?option=1`).
   - **Excluded**: Option 4 (daily digest content), paid TradingView scripts, paid domains/hosting/APIs.
 - **22 Existing API Endpoints Triage**:
   - **KEPT (2, strictly `$0.00` fixed / zero self-burn)**:
